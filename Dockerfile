@@ -19,7 +19,7 @@ RUN ci/snapshots.sh check
 # ===== stage 3 =====
 FROM eclipse-temurin:17-jre-focal
 ARG REPO_DIR
-ARG JAR_FILE=cli/target/biopax3-exporter-0.0.1-SNAPSHOT.jar
+ARG JAR_FILE=cli/target/biopax3-exporter.jar
 WORKDIR ${REPO_DIR}
 
 COPY --from=build-jar ${REPO_DIR}/${JAR_FILE} ./target/
@@ -28,5 +28,5 @@ COPY --from=build-jar ${REPO_DIR}/${JAR_FILE} ./target/
 RUN mkdir -p /data/output
 
 # Set default command to show help
-ENTRYPOINT ["java", "-jar", "target/biopax3-exporter-0.0.1-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "target/biopax3-exporter.jar"]
 CMD ["-h", "localhost", "-b", "7687", "-u", "", "-p", "", "-o", "/data/output"]
