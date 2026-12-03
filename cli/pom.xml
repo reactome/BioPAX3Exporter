@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.reactome.server.tools</groupId>
         <artifactId>biopax3-exporter-parent</artifactId>
-        <version>0.0.1</version>
+        <version>0.0.2-SNAPSHOT</version>
     </parent>
 
     <!-- The release's command line: options, logging and the per-species files, on the
