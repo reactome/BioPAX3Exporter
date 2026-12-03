@@ -65,6 +65,10 @@
              properties, so the versions this project tested with are kept. -->
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
         <byte-buddy.version>1.17.7</byte-buddy.version>
+        <!-- reactome-parent signs every artefact at verify, for Maven Central. Nothing here is
+             published yet, so `mvn verify` (CI's and a developer's) needs no key. A publishing
+             workflow would pass -Dgpg.skip=false. -->
+        <gpg.skip>true</gpg.skip>
     </properties>
 
     <!-- Each module names the dependencies it uses; their versions are kept here. -->
