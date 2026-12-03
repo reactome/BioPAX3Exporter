@@ -11,10 +11,9 @@ SHELL ["/bin/bash", "-c"]
 # ===== stage 2 =====
 # Both modules; the command line's shaded jar (cli) is what runs.
 FROM setup-env AS build-jar
-# The local repository starts empty, so the snapshot resolved is the one published now;
-# ci/snapshots.sh fails unless it is the one pinned.
+# The local repository starts empty, and everything resolves from Maven Central.
 RUN mvn -B -nsu clean package
-# Fail if a snapshot dependency (graph-core) changed under the build (T010).
+# Fail if any snapshot dependency is resolved: releases only (T010).
 RUN ci/snapshots.sh check
 
 # ===== stage 3 =====

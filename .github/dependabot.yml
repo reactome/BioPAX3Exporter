@@ -1,6 +1,6 @@
 # Version updates, weekly.
-# graph-core is a snapshot pinned by checksum (ci/snapshots.sh), as are the
-# reactome-parent and reactome-bom it brings, so it moves only by hand.
+# graph-core moves only by hand: a new version is released to Maven Central only
+# after the exporters' output has been compared with it.
 version: 2
 updates:
     - package-ecosystem: maven
@@ -9,6 +9,8 @@ updates:
           interval: weekly
       ignore:
           - dependency-name: org.reactome.server.graph:graph-core
+          # It brings Spring Boot's versions for everything else; moved with graph-core.
+          - dependency-name: org.reactome.maven:reactome-parent
           # The logging binding graph-core brings (pom.xml): 1.3 and later need SLF4J 2, and
           # with SLF4J 1.7 log nothing; 1.2's own patches (1.2.13's security fixes) come in.
           - dependency-name: ch.qos.logback:logback-classic
