@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
     <!-- reactome-parent from Maven Central: its plugin versions, licence check and POM
@@ -17,7 +17,10 @@
     <packaging>pom</packaging>
 
     <name>biopax3-exporter-parent</name>
-    <url>http://maven.apache.org</url>
+    <description>Reactome's BioPAX Level 3 exporter: the library (biopax3-exporter-lib, published to Maven Central) and the release's command line (not published).</description>
+    <!-- The project's page, for every module: Central requires a url and scm, and the
+         modules' would otherwise gain their own path. -->
+    <url>https://github.com/reactome/BioPAX3Exporter</url>
 
     <developers>
         <developer>
@@ -49,6 +52,12 @@
         <module>cli</module>
     </modules>
 
+    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
+        <connection>scm:git:https://github.com/reactome/BioPAX3Exporter.git</connection>
+        <developerConnection>scm:git:git@github.com:reactome/BioPAX3Exporter.git</developerConnection>
+        <url>https://github.com/reactome/BioPAX3Exporter</url>
+    </scm>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
@@ -65,9 +74,9 @@
              properties, so the versions this project tested with are kept. -->
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
         <byte-buddy.version>1.17.7</byte-buddy.version>
-        <!-- reactome-parent signs every artefact at verify, for Maven Central. Nothing here is
-             published yet, so `mvn verify` (CI's and a developer's) needs no key. A publishing
-             workflow would pass -Dgpg.skip=false. -->
+        <!-- reactome-parent signs every artefact at verify, for Maven Central. Only CI's
+             publish job (ci.yml, on a v* tag) signs, passing -Dgpg.skip=false, so `mvn verify`
+             (CI's and a developer's) needs no key. -->
         <gpg.skip>true</gpg.skip>
     </properties>
 
@@ -149,6 +158,21 @@
     <build>
         <sourceDirectory>${project.basedir}/src/main/kotlin</sourceDirectory>
         <testSourceDirectory>${project.basedir}/src/test/kotlin</testSourceDirectory>
+        <!-- Only the library, and this parent POM it names, go to Maven Central: the command
+             line (org.reactome.server.tools:biopax3-exporter) is the release's Docker image. -->
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <configuration>
+                        <excludeArtifacts>
+                            <artifact>biopax3-exporter</artifact>
+                        </excludeArtifacts>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <!-- Kotlin Maven Plugin -->
             <plugin>
