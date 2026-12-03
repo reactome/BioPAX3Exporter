@@ -131,7 +131,7 @@ class BioPAX3ExporterLauncher {
                     // Every mode writes into it: made here, once, when the arguments are sound
                     fail("$outputdir is not a directory, and cannot be made one")
                 } else {
-                    dbVersion = genericService.dbInfo.version
+                    dbVersion = genericService.dbInfo.releaseNumber
 
                     when (outputStatus) {
                         Status.SINGLE_PATH -> {
