@@ -67,7 +67,7 @@
         <java.version>17</java.version>
         
         <paxtools.version>6.0.0</paxtools.version>
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <!-- reactome-parent sits on spring-boot-starter-parent 2.7.6, whose versions would
              otherwise take JUnit's platform back to 1.8.2 (JUnit 6's engine cannot start on
              it) and byte-buddy to 1.12.19 (too old for Mockito 5). These are its own
@@ -145,7 +145,7 @@
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>5.24.0</version>
+                <version>5.25.0</version>
             </dependency>
             <dependency>
                 <groupId>org.mockito.kotlin</groupId>
