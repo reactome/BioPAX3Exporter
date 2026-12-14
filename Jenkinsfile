@@ -46,9 +46,9 @@ pipeline{
 			script{
 			    sh "mkdir -p ${env.OUTPUT_FOLDER}"
 			    sh "rm -rf ${env.OUTPUT_FOLDER}/*"
-		            withCredentials([usernamePassword(credentialsId: 'neo4jUsernamePassword', passwordVariable: 'pass', usernameVariable: 'user')]){
+		            withCredentials([usernamePassword(credentialsId: 'neo4jUsernamePassword', passwordVariable: 'neo4jPass', usernameVariable: 'neo4jUser')]){
 			        sh """\
-				    docker run --network=host -v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} --name ${CONT_NAME} ${ECR_URL}:latest -h 127.0.0.1 -b 7687 -u "\$user" -p "\$pass" -o ./${env.OUTPUT_FOLDER} -s ${env.SPECIES}
+				    docker run --network=host -v \$(pwd)/${env.OUTPUT_FOLDER}:${CONT_ROOT}/${env.OUTPUT_FOLDER} --name ${CONT_NAME} ${ECR_URL}:latest -h 127.0.0.1 -b 7687 -u "\$neo4jUser" -p "\$neo4jPass" -o ./${env.OUTPUT_FOLDER} -s ${env.SPECIES}
 	                        """
 	                        dir(env.OUTPUT_FOLDER) {
 	                            sh "zip -r biopax.zip ./*"
